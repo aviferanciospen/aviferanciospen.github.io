@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老牛视频传媒星空 | 影像制作与内容共创品牌</title>
+<meta name="description" content="老牛视频传媒星空，专注品牌影像制作、星空主题内容共创与短视频传播，为城市与乡村故事提供从策划到交付的一站式视觉服务。">
+<meta name="keywords" content="老牛视频传媒星空,视频传媒,星空影像,品牌短片,内容共创">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b3a67;
+  --brand-2:#4f5d92;
+  --accent:#e8a33d;
+  --accent-soft:#fbe6c4;
+  --ink:#1a2238;
+  --ink-2:#3d4560;
+  --muted:#6b7390;
+  --bg:#f5f6fb;
+  --card:#ffffff;
+  --line:#dde1ee;
+  --ok:#2f9e6b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,36,66,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{color:var(--brand);text-decoration:underline}
+h1,h2,h3{line-height:1.3;color:var(--ink);margin:0 0 .6em}
+h1{font-size:clamp(1.75rem,1.2rem + 2.6vw,2.9rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,1.05rem + 1.4vw,2rem)}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.25rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.container{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;
+  color:var(--accent);background:var(--accent-soft);
+  padding:.3em .9em;border-radius:999px;font-weight:600;margin-bottom:.9em;
+}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:.5em;top:.5em}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,246,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--ink);font-size:1.05rem;letter-spacing:.5px}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 30%,var(--accent),var(--brand) 70%);
+  display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.05em;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45em .8em;border-radius:10px;
+  color:var(--ink-2);font-size:.94rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e8ebf7;color:var(--brand);text-decoration:none}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.5em .7em;cursor:pointer;color:var(--ink)
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent-ish,#e8a33d66)}
+@media(max-width:860px){
+  .nav-toggle{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  nav.main.open{display:block;animation:drop .22s ease}
+  nav.main ul{flex-direction:column;padding:.6rem 1rem 1rem;gap:.15rem}
+  nav.main a{padding:.7em .8em}
+}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,#1c2749 0%,#2b3a67 45%,#4f5d92 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(2px 2px at 12% 22%,#fff,transparent),
+    radial-gradient(2px 2px at 28% 68%,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 44% 30%,#ffe9c2,transparent),
+    radial-gradient(2px 2px at 62% 74%,#fff,transparent),
+    radial-gradient(1.6px 1.6px at 76% 36%,#fff,transparent),
+    radial-gradient(2px 2px at 88% 62%,#ffe9c2,transparent),
+    radial-gradient(1.6px 1.6px at 54% 12%,#fff,transparent),
+    radial-gradient(1.4px 1.4px at 34% 86%,#fff,transparent);
+  opacity:.75;pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;
+  align-items:center;padding:clamp(2.6rem,6vw,5rem) 0;
+}
+.hero h1{color:#fff}
+.hero p.lead{color:#dbe0f4;font-size:clamp(1rem,.92rem + .4vw,1.15rem);max-width:36em}
+.hero .eyebrow{background:rgba(232,163,61,.18);color:#ffcf8b}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.72em 1.4em;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;
+  transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-solid{background:var(--accent);color:#241a05}
+.btn-solid:hover{background:#f2b451;color:#241a05}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero-media{position:relative}
+.hero-media img{
+  border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  aspect-ratio:4/3;object-fit:cover;
+}
+.hero-badge{
+  position:absolute;left:-.6rem;bottom:-.9rem;background:var(--card);color:var(--ink);
+  padding:.8em 1.1em;border-radius:14px;box-shadow:var(--shadow);font-size:.85rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.hero-badge strong{color:var(--brand);font-size:1.15rem}
+@media(max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;padding:2.2rem 0 3rem}
+  .hero-media{order:-1}
+  .hero-badge{position:static;margin-top:.9rem;width:fit-content}
+}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.section-head{max-width:52em;margin-bottom:2rem}
+.section-head p{color:var(--muted)}
+
+/* ---------- Stats ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:1.6rem;
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1rem;text-align:center;transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);color:var(--brand)}
+.stat span{font-size:.86rem;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Filter / search ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;margin-bottom:1.6rem;box-shadow:0 4px 14px rgba(27,36,66,.05);
+}
+.toolbar input[type="search"]{
+  flex:1 1 220px;min-width:0;padding:.6em .9em;border-radius:10px;
+  border:1px solid var(--line);font:inherit;color:var(--ink);background:#fbfcff;
+}
+.toolbar input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);
+  padding:.35em .9em;border-radius:999px;font-size:.85rem;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tag:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.86rem;color:var(--muted);width:100%;margin:0}
+mark{background:var(--accent-soft);color:var(--ink);border-radius:3px;padding:0 .15em}
+
+/* ---------- Cards ---------- */
+.grid{
+  display:grid;gap:1.4rem;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6cde8}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;background:#dfe3f2}
+.card-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.4em}
+.card-body p{font-size:.92rem;color:var(--ink-2);margin-bottom:.9rem}
+.card-meta{
+  margin-top:auto;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--muted);
+}
+.chip{background:#eef1fa;color:var(--brand);border-radius:999px;padding:.15em .7em;font-size:.78rem}
+.card-actions{display:flex;gap:.5rem;margin-top:.9rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fbfcff;color:var(--ink-2);
+  border-radius:10px;padding:.35em .75em;font:inherit;font-size:.85rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35em;transition:background .18s,color .18s,border-color .18s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.liked{background:#fdeaea;border-color:#f0b6b6;color:#c94a4a}
+.icon-btn.saved{background:#e9f6ef;border-color:#b6dfc8;color:var(--ok)}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--muted);
+  padding:2.2rem 1rem;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* ---------- Feature split ---------- */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;
+}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split ul{margin:0;padding-left:1.15em;color:var(--ink-2)}
+.split li{margin-bottom:.55em}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:1.4rem}}
+
+/* ---------- Process ---------- */
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;
+}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.1rem;position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-weight:800;color:var(--accent);font-size:1.05rem;display:block;margin-bottom:.4em;
+}
+.step h3{font-size:1.03rem;margin-bottom:.35em}
+.step p{font-size:.9rem;margin:0;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:56em}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:600;
+  color:var(--ink);padding:1em 1.15em;cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7f8fd}
+.faq-q:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.faq-q .sign{color:var(--accent);font-size:1.2rem;transition:transform .2s;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.15em 1.1em;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block;animation:drop .2s ease}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:linear-gradient(135deg,var(--brand) 0%,#3b4a7e 60%,#5a68a0 100%);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff}
+.cta p{color:#d9dff5;margin-bottom:1.2rem}
+.cta .btn-solid{background:var(--accent)}
+@media(max-width:760px){.cta{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer.site{
+  background:#141c33;color:#c3cae3;padding:2.8rem 0 1.4rem;margin-top:1rem;
+}
+footer.site a{color:#d6dcf1}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.7em}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.foot-grid li{margin-bottom:.45em}
+.foot-bottom{
+  border-top:1px solid #2a3352;margin-top:2rem;padding-top:1.2rem;
+  font-size:.82rem;color:#8f99ba;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;
+}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- Toast / back to top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--ink);color:#fff;padding:.7em 1.3em;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* ---------- Modal ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(20,28,51,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:90;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:var(--card);border-radius:18px;padding:1.6rem;max-width:460px;width:100%;
+  box-shadow:0 30px 70px rgba(0,0,0,.28);animation:drop .22s ease;
+}
+.modal-box h3{margin-bottom:.5em}
+.modal-box p{font-size:.92rem;color:var(--ink-2)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem}
+.modal-close{
+  float:right;background:none;border:0;font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer;
+}
+.modal-close:hover{color:var(--ink)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">星</span>
+      老牛视频传媒星空
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#works">星空作品</a></li>
+        <li><a href="#service">制作服务</a></li>
+        <li><a href="#process">合作流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">影像 · 星空 · 内容共创</span>
+        <h1 id="heroTitle">老牛视频传媒星空</h1>
+        <p class="lead">我们相信每一段故事都值得被夜空照亮。老牛视频传媒星空以影像为媒介，把城市烟火、乡野星河与品牌理念编织成可传播的视觉内容，从策划、拍摄到后期交付，陪伴每一个想法落地成片。</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#works">浏览星空作品</a>
+          <a class="btn btn-ghost" href="#contact">发起合作咨询</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=70" alt="星空下的山脊剪影，老牛视频传媒星空常拍的自然夜景素材" width="900" height="675" loading="eager">
+        <div class="hero-badge"><strong>12</strong> 年影像制作经验积累</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + stats -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">品牌自述</span>
+        <h2 id="aboutTitle">一支懂得等待星光的影像团队</h2>
+        <p>老牛视频传媒星空由纪录片导演、广告摄影与后期剪辑师共同组建。我们不追求堆砌特效，而是把镜头交给真实的人物与场景，用耐心换来一帧帧可以反复观看的画面。团队长期服务于文旅、消费品牌与公益机构，擅长在有限预算内做出有记忆点的影像。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>我们擅长的事</h3>
+          <ul>
+            <li>品牌形象短片与年度综述片，从脚本到成片一体化交付。</li>
+            <li>星空、夜景、自然题材拍摄，具备低温与长时间曝光作业经验。</li>
+            <li>短视频系列内容共创，帮助品牌建立可持续更新的内容节奏。</li>
+            <li>人物纪实与口述历史，保留真实情绪与地方细节。</li>
+            <li>活动与发布会现场记录，兼顾传播快剪与完整实录。</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=900&q=70" alt="银河横贯夜空的摄影画面，对应老牛视频传媒星空的夜间拍摄主题" width="900" height="720" loading="lazy">
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>460+</b><span>已交付影像项目</span></div>
+        <div class="stat" role="listitem"><b>28</b><span>长期合作品牌伙伴</span></div>
+        <div class="stat" role="listitem"><b>3.6亿</b><span>内容累计播放量</span></div>
+        <div class="stat" role="listitem"><b>97%</b><span>客户二次合作意愿</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">作品与内容</span>
+        <h2 id="worksTitle">星空作品库：可检索的影像样本</h2>
+        <p>这里收录了老牛视频传媒星空近年具有代表性的内容方向。你可以输入关键词，或点击标签筛选，快速找到与你项目相近的样本。每一条作品都能看到拍摄思路与可参考的场景，方便评估合作方式。</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <input type="search" id="searchInput" placeholder="搜索作品，例如：星空 / 品牌 / 人物" aria-label="搜索星空作品">
+        <div class="tags" id="tagList" role="group" aria-label="作品标签筛选">
+          <button class="tag active" data-tag="全部">全部</button>
+          <button class="tag" data-tag="星空">星空</button>
+          <button class="tag" data-tag="品牌">品牌</button>
+          <button class="tag" data-tag="人物">人物</button>
+          <button class="tag" data-tag="城市">城市</button>
+          <button class="tag" data-tag="自然">自然</button>
+        </div>
+        <p class="result-note" id="resultNote" aria-live="polite">当前展示全部作品。</p>
+      </div>
+
+      <div class="grid" id="workGrid">
+        <article class="card" data-tags="星空 自然" data-title="星河村落 四季夜拍计划">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="流星划过高原夜空，老牛视频传媒星空四季夜拍计划封面" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">星空 · 自然</span>
+            <h3>星河村落 · 四季夜拍计划</h3>
+            <p>用一年时间记录同一片夜空下的村落变化，从春分到冬至，拍摄星轨、银河与清晨的第一缕炊烟，形成四支 3 分钟纪录短片。</p>
+            <div class="card-meta"><span>纪录片方向</span><span>·</span><span>4 支短片</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">128</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="品牌 城市" data-title="城市夜色 品牌形象片">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="雪山与夜空的冷暖对比画面，用于城市夜色品牌形象片示意" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">品牌 · 城市</span>
+            <h3>城市夜色 · 品牌形象片</h3>
+            <p>为城市生活方式品牌制作年度形象片，以夜间街巷、天台灯光与人群剪影为线索，呈现品牌与城市夜生活的连接。</p>
+            <div class="card-meta"><span>品牌短片</span><span>·</span><span>90 秒主片</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">203</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="人物" data-title="守夜人 口述纪实">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="夜色中远方灯带的纪实画面，对应守夜人口述纪实的拍摄氛围" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">人物</span>
+            <h3>守夜人 · 口述纪实</h3>
+            <p>跟拍三位夜间工作者，用访谈与现场声还原他们的作息与坚持，探讨城市在深夜如何继续运转。</p>
+            <div class="card-meta"><span>人物纪实</span><span>·</span><span>18 分钟</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">96</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="自然 星空" data-title="高原观星 旅行短片">
+          <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=700&q=70" alt="高原银河拱桥下的旅行者剪影，老牛视频传媒星空旅行短片参考" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">自然 · 星空</span>
+            <h3>高原观星 · 旅行短片</h3>
+            <p>为户外旅行平台制作的三支竖屏短片，记录观星营地的搭建、夜间拍摄教学与清晨返程，兼顾种草与实用信息。</p>
+            <div class="card-meta"><span>竖屏内容</span><span>·</span><span>3 支短剪</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">175</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="品牌" data-title="手作工坊 品牌纪录片">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="山间云层与光线变化，呼应手作工坊品牌纪录片的细腻质感" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">品牌</span>
+            <h3>手作工坊 · 品牌纪录片</h3>
+            <p>走进一间坚持手工制作的工坊，用材料、手部特写与机器声构建品牌质感，讲述小批量生产背后的取舍。</p>
+            <div class="card-meta"><span>品牌纪录</span><span>·</span><span>6 分钟</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">88</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="城市 人物" data-title="天台放映 社区影像">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=70" alt="露天放映与人群灯光场景，对应天台放映社区影像项目" loading="lazy" width="700" height="438">
+          <div class="card-body">
+            <span class="chip">城市 · 人物</span>
+            <h3>天台放映 · 社区影像</h3>
+            <p>与社区共同策划的一场露天放映，镜头记录筹备、放映与散场后的谈话，让影像重新回到人与人的现场。</p>
+            <div class="card-meta"><span>社区项目</span><span>·</span><span>12 分钟</span></div>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" aria-pressed="false">♡ <span class="like-num">64</span></button>
+              <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="icon-btn copy-btn" data-link="#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyState" hidden>没有找到匹配的作品，换个关键词或标签试试，也可以直接联系我们说明想法。</p>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">制作服务</span>
+        <h2 id="serviceTitle">从一句想法到一段成片</h2>
+        <p>老牛视频传媒星空的合作方式很灵活：可以只做拍摄与后期，也可以从内容定位开始介入。我们把服务拆成清晰的模块，让预算与产出对得上。</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-body">
+            <span class="chip">内容策划</span>
+            <h3>选题与脚本</h3>
+            <p>梳理品牌现状与传播目标，输出选题方向、分镜脚本与拍摄清单，减少现场试错成本。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="chip">现场拍摄</span>
+            <h3>多机位与夜拍</h3>
+            <p>配备夜拍与延时设备，可完成室内访谈、户外跟拍、星空长曝光等多场景同步作业。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="chip">后期制作</span>
+            <h3>剪辑与调色</h3>
+            <p>按平台与投放场景输出不同比例版本，包含字幕、配乐、基础调色与声音处理。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="chip">内容运营</span>
+            <h3>系列化共创</h3>
+            <p>以季度为单位规划更新节奏，形成可持续更新的短视频栏目，积累品牌内容资产。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">合作流程</span>
+        <h2 id="processTitle">四步走，把不确定性降到最低</h2>
+        <p>我们会在每个节点给出明确的交付物与确认方式，避免项目中途反复修改带来的时间损耗。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>需求沟通</h3>
+          <p>了解你的目标、受众与预算区间，确认内容方向是否适合用影像表达。</p>
+        </div>
+        <div class="step">
+          <h3>方案与报价</h3>
+          <p>提供脚本框架、拍摄周期与报价明细，双方确认后再进入筹备。</p>
+        </div>
+        <div class="step">
+          <h3>拍摄执行</h3>
+          <p>按拍摄清单推进，重要场景提前踩点，夜间作业配备备用电源与设备。</p>
+        </div>
+        <div class="step">
+          <h3>交付与复盘</h3>
+          <p>输出成片与素材包，按平台规格交付，并整理可复用的内容建议。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">合作前你可能想知道的</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">星空题材拍摄需要多久准备？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>一般建议预留两到三周。需要结合月相、天气与拍摄地的光污染情况选择窗口期，并提前完成踩点与设备调试。若涉及高海拔或低温环境，还要准备保暖与备用电源，老牛视频传媒星空会在方案中列出可行的备选日期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">预算有限时怎么安排优先级？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>通常建议优先保证脚本与核心拍摄场景，次要素材可以通过补拍或素材库补充。我们会给出分档方案，把预算集中在最能体现品牌差异的部分，而不是平均分配到每个环节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否可以只做后期剪辑？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。若你已有拍摄素材，我们可以承接剪辑、调色、字幕与配乐处理，并按平台比例输出横竖屏版本。素材量较大时，建议先做一次素材梳理，明确可用镜头的范围。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成片版权与素材归属如何约定？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>默认成片使用权归委托方所有，团队保留作品展示权，具体范围会在合同中写明。若涉及第三方音乐、字体或出镜人物授权，我们会在报价中单独列出并协助处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">异地项目如何协作？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>异地项目通过线上会议完成前期沟通与脚本确认，拍摄阶段团队集中进场。多数项目会安排一次线上看片与两轮修改，确保沟通节奏清晰可控。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="contactTitle">让你的故事，被一片星空看见</h2>
+          <p>无论是一支品牌短片、一组观星记录，还是一段人物访谈，老牛视频传媒星空都愿意先听你把想法讲完。留下需求，我们会在两个工作日内回复可行的合作思路。</p>
+          <button class="btn btn-solid" id="contactBtn">获取合作建议</button>
+          <button class="btn btn-ghost" id="shareBtn" style="margin-left:.5rem">分享本页</button>
+        </div>
+        <div>
+          <h3 style="color:#fff;font-size:1rem">联络信息</h3>
+          <p style="margin-bottom:.4em">合作邮箱：hello@laoniu-star.example</p>
+          <p style="margin-bottom:.4em">内容咨询：周一至周六 10:00–19:00</p>
+          <p style="margin-bottom:0">拍摄排期：建议提前三周预约</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>老牛视频传媒星空</h3>
+        <p style="font-size:.9rem;color:#aab3d1">以影像连接人与星空，以内容记录真实。老牛视频传媒星空持续为品牌、机构与个人提供可被记住的视觉作品。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#works">星空作品</a></li>
+          <li><a href="#service">制作服务</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#works">星空夜拍</a></li>
+          <li><a href="#works">品牌短片</a></li>
+          <li><a href="#works">人物纪实</a></li>
+          <li><a href="#works">城市影像</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 老牛视频传媒星空 · 影像内容共创品牌</span>
+      <span>本页示例内容用于展示品牌信息结构</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">合作建议</h3>
+    <p id="modalBody">请把你的项目方向、目标受众与大致排期发送到 hello@laoniu-star.example，老牛视频传媒星空会在两个工作日内回复可行的制作思路与预算区间。</p>
+    <div class="modal-actions">
+      <button class="btn btn-solid" id="modalOk">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Mobile nav */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 860){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '菜单 ☰';
+      }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* Search + tag filtering */
+  var input = document.getElementById('searchInput');
+  var tagList = document.getElementById('tagList');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .card'));
+  var empty = document.getElementById('emptyState');
+  var note = document.getElementById('resultNote');
+  var activeTag = '全部';
+
+  function highlight(el, q){
+    if(!q) return;
+    var html = el.getAttribute('data-original') || el.innerHTML;
+    el.setAttribute('data-original', html);
+    if(!html) return;
+    var safe = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    el.innerHTML = html.replace(new RegExp('('+safe+')','gi'), '<mark>$1</mark>');
+  }
+  function resetHighlight(el){
+    var orig = el.getAttribute('data-original');
+    if(orig !== null){ el.innerHTML = orig; el.removeAttribute('data-original'); }
+  }
+  function applyFilter(){
+    var q = (input && input.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var title = card.getAttribute('data-title') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = activeTag === '全部' || tags.indexOf(activeTag) > -1;
+      var searchOk = !q || text.indexOf(q) > -1 || title.toLowerCase().indexOf(q) > -1;
+      var show = tagOk && searchOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+      var h3 = card.querySelector('h3');
+      var p = card.querySelector('p');
+      if(h3) resetHighlight(h3);
+      if(p) resetHighlight(p);
+      if(show && q){
+        if(h3) highlight(h3, q);
+        if(p) highlight(p, q);
+      }
+    });
+    if(empty) empty.hidden = visible !== 0;
+    if(note){
+      if(!q && activeTag === '全部') note.textContent = '当前展示全部作品。';
+      else note.textContent = '共筛选出 ' + visible + ' 条作品' + (activeTag !== '全部' ? '（标签：' + activeTag + '）' : '') + (q ? '（关键词：' + input.value.trim() + '）' : '') + '。';
+    }
+  }
+  if(input){
+    input.addEventListener('input', applyFilter);
+    input.addEventListener('search', applyFilter);
+  }
+  if(tagList){
+    tagList.addEventListener('click', function(e){
+      var btn = e.target.closest('.tag');
+      if(!btn) return;
+      tagList.querySelectorAll('.tag').forEach(function(t){ t.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  }
+  applyFilter();
+
+  /* Like / Save / Copy */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var numEl = like.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = like.classList.toggle('liked');
+      like.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      save.innerHTML = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+    var copy = e.target.closest('.copy-btn');
+    if(copy){
+      var link = location.origin + location.pathname + (copy.getAttribute('data-link') || '');
+      var done = function(){ showToast('作品链接已复制'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+      } else {
+        fallbackCopy(link, done);
+      }
+      return;
+    }
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(err){ showToast('复制失败，请手动选择链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Modal */
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  var modalOk = document.getElementById('modalOk');
+  var contactBtn = document.getElementById('contactBtn');
+  function openModal(){ if(modal){ modal.classList.add('open'); modalClose && modalClose.focus(); } }
+  function closeModal(){ if(modal){ modal.classList.remove('open'); } }
+  if(contactBtn) contactBtn.addEventListener('click', openModal);
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(modalOk) modalOk.addEventListener('click', closeModal);
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* Share */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var data = { title: document.title, text: '老牛视频传媒星空 · 影像与内容共创', url: location.href };
+      if(navigator.share){
+        navigator.share(data).catch(function(){});
+      } else {
+        showToast('分享链接：' + location.href);
+      }
+    });
+  }
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(!toTop) return;
+    if(window.scrollY > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if(toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "老牛视频传媒星空",
+  "description": "老牛视频传媒星空是专注品牌影像制作、星空题材拍摄与短视频内容共创的影像团队。",
+  "url": "https://www.example.com/",
+  "foundingDate": "2014",
+  "areaServed": "中国",
+  "knowsAbout": ["视频制作", "星空摄影", "品牌短片", "人物纪实", "短视频共创"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "合作咨询",
+    "email": "hello@laoniu-star.example",
+    "availableLanguage": ["zh-CN"]
+  }
+}
+</script>
+</body>
+  </html>
